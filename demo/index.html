@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Don't Read My Lips | The film</title>
+    <meta
+      name="description"
+      content="A webcam, a ventriloquist and two tomatoes. See live SmartSpectra readings turn into a puppet show, then catch the performer yourself."
+    />
+    <meta property="og:title" content="Don't Read My Lips" />
+    <meta
+      property="og:description"
+      content="Watch a ventriloquist try to fool a webcam. Then take the heckler's seat."
+    />
+    <meta property="og:image" content="https://automationbot24x7.github.io/dont-read-my-lips/cover.jpg" />
+    <meta name="theme-color" content="#280a12" />
+    <link rel="icon" href="../icon.png" />
+    <link rel="preload" href="../assets/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="theatre.css" />
+    <script src="theatre.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="bill">
+          <span class="star" aria-hidden="true">✦</span> The evening performance
+          <span class="star" aria-hidden="true">✦</span>
+        </div>
+        <a class="source" href="https://github.com/Automationbot24x7/dont-read-my-lips"
+          >View code <span aria-hidden="true">↗</span></a
+        >
+      </header>
+      <div class="heading">
+        <h1>Don't Read My <em>Lips</em></h1>
+        <p>
+          One ventriloquist. Two voices.<br />
+          One very observant webcam.
+        </p>
+      </div>
+      <div class="show">
+        <section class="cinema" aria-label="Contest demo video">
+          <div class="frame">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="poster.jpg"
+              aria-label="Don't Read My Lips, the two-minute film"
+              aria-describedby="explain"
+              width="1920"
+              height="1080"
+            >
+              <source src="small.mp4" type="video/mp4" media="(max-width:900px)" />
+              <source src="show.mp4" type="video/mp4" />
+              <track kind="captions" src="captions.vtt" srclang="en" label="English" />
+              <a href="show.mp4">Open the film</a>
+            </video>
+          </div>
+          <div class="under">
+            <span
+              >2 min 02 s <i>·</i>
+              <button id="cc" type="button" aria-label="English captions" aria-pressed="false" hidden>CC off</button
+              ><noscript>English captions</noscript></span
+            ><a href="small.mp4">720p MP4</a><a href="show.mp4">1080p MP4</a><a href="#transcript">Transcript</a>
+          </div>
+          <p class="error" hidden>Can't play here? <a href="show.mp4">Open the MP4</a> or read the transcript.</p>
+        </section>
+        <aside>
+          <div class="ticket">
+            <div class="number"><span>Admit one</span><span>Row 01 &nbsp; Seat 01</span></div>
+            <h2>Take Mrs Pike's seat</h2>
+            <p>Watch the wooden mouth through her opera glasses. Catch a slip and you get to throw the tomato.</p>
+            <a class="play" href="../">Play in the browser <span aria-hidden="true">→</span></a>
+            <small>No camera, microphone or key</small>
+          </div>
+          <nav aria-label="Jump to a scene">
+            <h2>Jump to a scene</h2>
+            <button data-at="16"><span>00:16</span>Live SmartSpectra capture</button>
+            <button data-at="24"><span>00:24</span>Two ways to say hello</button>
+            <button data-at="48"><span>00:48</span>What the crowd heard</button>
+            <button data-at="63"><span>01:03</span>The slip</button>
+            <button data-at="104"><span>01:44</span>Your turn in the audience</button>
+          </nav>
+        </aside>
+      </div>
+      <section class="notes" id="explain">
+        <h2>Behind the curtain</h2>
+        <div>
+          <p>
+            At 0:16 the game window shows my real webcam rehearsal. Presage SmartSpectra returned 478 face points at a
+            time. Watch Chip blink as the dots close. The rest of the film replays my recorded performance with the same
+            puppets, readings and verdicts. Both of my character voices are pitch shifted.
+          </p>
+          <p>
+            The SDK didn't find a steady pulse that night. My lips still gave me away twice.
+            <a href="https://github.com/Automationbot24x7/dont-read-my-lips#run-the-live-game"
+              >Try the live desktop version</a
+            >
+            if you'd like to see how you do.
+          </p>
+          <details id="transcript">
+            <summary>Read the film transcript</summary>
+            <div class="script">
+              <p>
+                <time>00:00</time> The card reads “Hello. I do all the talking.” Viv starts, “Hello. I d…” She goes
+                limp. The audience gasps. Mrs Pike says, “I saw that.” A tomato hits Chip.
+              </p>
+              <p>
+                <time>00:10</time> The title swings into view. Mrs Pike says, “I see everything, dear. And now I have a
+                webcam.”
+              </p>
+              <p>
+                <time>00:16</time> In the original game window, a wooden face in a mirror moves with the face points on
+                a board. “The performer is shy. So here is the face in dots, all 478 of them.”
+              </p>
+              <p>
+                <time>00:24</time> “First, say it like everybody else.” Chip answers, “Good evening. Chip.” Mrs Pike
+                asks, “And once with still lips.” Viv says, “Good evening. My name is Chip.” A dotted line appears on
+                the graph. “Cross it, and I throw things.”
+              </p>
+              <p>
+                <time>00:43</time> “Ladies and gentlemen. Chip, Viv, and one pair of lips.” The curtain opens. Viv says,
+                “Stop moving. You make me seasick.” The crowd hears “Mr. O'Callaghan, you're a good citizen.” Mrs Pike
+                says, “My webcam swears nobody spoke.”
+              </p>
+              <p>
+                <time>00:58</time> Chip asks, “What would you like for dinner, Viv?” The card calls for “Butter. Bubble
+                gum. Anything with a B.” Viv gets as far as “But…” The lip meter flashes red. Mrs Pike says, “Your mouth
+                moved.” A second tomato flies.
+              </p>
+              <p>
+                <time>01:11</time> “Watch and learn, dear.” Mrs Pike's false teeth pop out and say, “Look, dear. No
+                lips.” The smile meter measures the attempt at a straight face. “Tho therious. How annoying.”
+              </p>
+              <p>
+                <time>01:25</time> A drum roll. “My name is Viv Pumblewoof.” Mrs Pike says, “Not one lip. How annoying.”
+                The Evening Lip reports four clean puppet lines out of six and two tomatoes.
+              </p>
+              <p>
+                <time>01:44</time> “No webcam? Then take my seat. And my glasses.” Through the lenses we see the opening
+                line again. “Hello. I d…” A click catches Chip. “I saw that.”
+              </p>
+              <p><time>01:56</time> Mrs Pike says, “Do close your mouth, dear.” Chip's wooden jaw snaps shut.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <footer>
+        <span>Presage SmartSpectra SDK Challenge · Round Two</span
+        ><a href="https://github.com/Automationbot24x7/dont-read-my-lips/blob/main/PRIVACY.md">Privacy</a
+        ><a href="https://github.com/Automationbot24x7/dont-read-my-lips/blob/main/CREDITS.md">Credits</a>
+      </footer>
+    </main>
+  </body>
+</html>
