@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Don't Read My Lips</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' app:; script-src 'self' app: 'wasm-unsafe-eval' blob:; worker-src 'self' app: blob:; style-src 'self' app: 'unsafe-inline'; img-src 'self' app: data: blob:; media-src 'self' app: blob:; font-src 'self' app:; connect-src 'self' app: blob: data: https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co">
+<link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="A small theatre. A wooden figure and a felt puppet sit on a trunk. An old lady watches from her box."></canvas>
+<div id="shade"></div>
+<div id="ui"></div>
+<div id="loading" role="status"><div><h1>The curtain goes up in a moment</h1><p>Dusting the puppet, waking Mrs Pike.</p><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+<script type="module" src="dist/game.js"></script>
+</body>
+</html>

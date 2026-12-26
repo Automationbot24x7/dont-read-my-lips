@@ -1,0 +1,31 @@
+{
+  "name": "dont-read-my-lips",
+  "productName": "Don't Read My Lips",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A ventriloquist game that watches your lips and your pulse through the webcam",
+  "main": "main.js",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node build.js && node tools/launch.js",
+    "test": "node test/words.test.mjs && node test/letters.test.mjs && node test/clock.test.mjs && node test/light.test.mjs && node test/lips.test.mjs && node test/devices.test.mjs && node test/signal.test.mjs && node test/tape.test.mjs && node test/reel.test.mjs && node test/exit.test.mjs",
+    "test:show": "node build.js && node tools/launch.js --test=show:1:10:3,8:q --seconds=185",
+    "test:light": "node build.js && node tools/launch.js --test=light --seconds=90",
+    "test:engine": "node build.js && node tools/launch.js --test=mona:1:2::q --seconds=75",
+    "site": "node build.js --site",
+    "test:site": "node build.js --site && electron test/site.js --visitor=sharp --speed=2.5 --seconds=90",
+    "film": "node build.js --film && electron tools/film/main.js"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@smartspectra/node-sdk": "^3.5.0",
+    "electron": "^45.8.2",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

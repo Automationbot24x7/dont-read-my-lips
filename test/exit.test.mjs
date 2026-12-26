@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import launcher from '../tools/launch.js';
+const { exitStatus } = launcher;
+const ok = { type: 'lips:window-closed', status: 0 };
+const timeout = { type: 'lips:window-closed', status: 3 };
+assert.equal(exitStatus(0, null), 0);
+assert.equal(exitStatus(1, null), 1);
+assert.equal(exitStatus(null, 'SIGKILL'), 1);
+assert.equal(exitStatus(null, 'SIGKILL', ok), 0);
+assert.equal(exitStatus(null, 'SIGKILL', timeout), 3);
+assert.equal(exitStatus(null, 'SIGABRT', ok), 1);
+assert.equal(exitStatus(1, null, ok), process.platform === 'win32' ? 0 : 1);
+assert.equal(exitStatus(1, null, { status: 0 }), 1);
+assert.equal(exitStatus(2, null, ok), 2);
+assert.equal(exitStatus(null, 'SIGKILL', { ...ok, status: 7 }), 1);
+console.log('Native shutdown, timeout and unexpected exit checks passed');

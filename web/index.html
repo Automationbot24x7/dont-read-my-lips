@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Don't Read My Lips</title>
+    <meta
+      name="description"
+      content="A puppet has to speak. A ventriloquist has to keep still. Catch his slips in this interactive replay. No camera, microphone or account required."
+    />
+    <meta name="project" content="%HOME%" />
+    <meta name="demo" content="%DEMO%" />
+    <meta property="og:title" content="Don't Read My Lips" />
+    <meta
+      property="og:description"
+      content="Watch the ventriloquist through opera glasses. Catch his lips moving before he finishes the line."
+    />
+    <meta property="og:image" content="%PAGE%cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // The big files start their journey before the game itself has arrived. The game asks for them in `early`, see figures.js.
+      window.early = Object.fromEntries(
+        ['assets/you.glb', 'assets/viv.glb', 'assets/pike.glb', 'tape/tape.json'].map((url) => [url, fetch(url)]),
+      );
+      for (const f of Object.values(window.early)) f.catch(() => {});
+    </script>
+    <link rel="preload" href="assets/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <canvas
+      id="stage"
+      aria-label="A small theatre. A wooden figure and a felt puppet sit on a trunk. An old lady watches from her box."
+    ></canvas>
+    <div id="shade"></div>
+    <div id="ui"></div>
+    <section id="turn" aria-label="The audience game">
+      <div>
+        <img src="cover.jpg" width="1200" height="630" alt="Don't Read My Lips. Chip, Viv and Mrs Pike on stage." />
+        <h1>Turn your phone sideways to play</h1>
+        <p>Take Mrs Pike's seat and catch Chip moving his lips. Your camera and microphone stay off.</p>
+        <a class="btn small" href="%DEMO%">Watch the film</a>
+        <a class="more" href="%HOME%">Webcam game &amp; code</a>
+      </div>
+    </section>
+    <div id="loading" role="status">
+      <div>
+        <h1>The curtain goes up in a moment</h1>
+        <p>Dusting the puppet, waking Mrs Pike.</p>
+        <span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+    <section id="house-error" role="alert" hidden>
+      <div>
+        <h1>The stage couldn't open</h1>
+        <p>Check your connection and try again in a browser with WebGL enabled.</p>
+        <a class="btn small" href="%DEMO%">Watch the film</a>
+        <a class="more" href="./">Try again</a>
+      </div>
+    </section>
+    <script>
+      window.noStage = () => {
+        for (const id of ['turn', 'ui', 'loading']) document.getElementById(id)?.remove();
+        document.getElementById('house-error').hidden = false;
+      };
+    </script>
+    <script type="module" src="game.js" onerror="window.noStage()"></script>
+  </body>
+</html>

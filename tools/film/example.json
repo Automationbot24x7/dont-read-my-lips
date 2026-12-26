@@ -1,0 +1,5 @@
+[
+  {"scene": "title", "seconds": 4, "sub": "Make Viv talk. Keep your own lips still.", "open": true, "close": true, "music": "overture", "gag": false},
+  {"scene": "show", "bare": true, "lines": [1,2], "board": [2], "music": null, "open": true, "close": true},
+  {"scene": "black", "seconds": 1}
+]

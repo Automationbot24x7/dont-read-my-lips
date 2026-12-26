@@ -1,0 +1,1305 @@
+@font-face {
+  font-family: Caprasimo;
+  src: url(../../assets/fonts/caprasimo.woff2) format('woff2');
+}
+/* its 3 looks like a 5 from the back row, so readings take their digits from the other font */
+@font-face {
+  font-family: 'Caprasimo Letters';
+  font-weight: 400 700;
+  src: url(../../assets/fonts/caprasimo.woff2) format('woff2');
+  unicode-range: U+0-2F, U+3A-FFFF;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-weight: 400 700;
+  src: url(../../assets/fonts/instrument.woff2) format('woff2');
+}
+:root {
+  --ox: #6d0d1c;
+  --ox2: #4a0712;
+  --cream: #fff1d2;
+  --paper: #fbeccb;
+  --gold: #e0a93f;
+  --mint: #c8f0e0;
+  --teal: #14706c;
+  --ink: #3a1410;
+  --red: #e8402a;
+  --wood: #a8693a;
+  --wood2: #6f3d1b;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #120709;
+  color: var(--cream);
+  font:
+    500 17px/1.45 'Instrument Sans',
+    system-ui,
+    sans-serif;
+  user-select: none;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+#shade {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 46%, transparent 55%, rgba(12, 3, 5, 0.62) 100%);
+  transition: background-color 0.5s;
+}
+body.dim #shade {
+  background-color: rgba(18, 5, 8, 0.55);
+}
+body.lamp #shade {
+  background: radial-gradient(95% 90% at 50% 50%, transparent 30%, #fff6e2 88%);
+}
+body.lamp {
+  background: #fff6e2;
+}
+#ui {
+  position: fixed;
+  inset: 0;
+}
+h1,
+h2,
+h3 {
+  font:
+    400 1em/1.05 Caprasimo,
+    serif;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+.hide {
+  display: none !important;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+/* a painted board, used for every sign in the theatre */
+.board {
+  background: linear-gradient(#7b1022, #5e0b19);
+  border-radius: 18px;
+  border: 5px solid var(--gold);
+  box-shadow:
+    0 0 0 5px #3c0610,
+    inset 0 0 0 3px #4a0712,
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 0.62em 1.15em 0.68em;
+  font:
+    400 1.35rem/1 Caprasimo,
+    serif;
+  background: var(--gold);
+  color: #3a1006;
+  box-shadow:
+    0 6px 0 #8a5a14,
+    0 14px 22px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    background 0.15s;
+}
+.btn:hover {
+  background: #f3c25c;
+}
+.btn:active,
+.btn.down {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #8a5a14;
+}
+.btn.down {
+  background: #fff1b8;
+}
+.btn.quiet {
+  background: #f3dfb6;
+  box-shadow:
+    0 6px 0 #a88b57,
+    0 14px 22px rgba(0, 0, 0, 0.3);
+}
+.btn.small {
+  font-size: 1.02rem;
+  border-radius: 11px;
+}
+.btn[disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.link {
+  background: none;
+  border: 0;
+  padding: 0.3em 0.2em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.92;
+  font-size: 1rem;
+}
+.link:hover {
+  opacity: 1;
+}
+/* title */
+#title {
+  position: absolute;
+  left: clamp(28px, 4.6vw, 90px);
+  top: 50%;
+  transform: translateY(-53%);
+  width: min(38.5vw, 620px);
+}
+#title .sign {
+  padding: 34px 38px 30px;
+  position: relative;
+  transform: rotate(-1.4deg);
+  transform-origin: 50% -200px;
+  animation: hang 7s ease-in-out infinite;
+}
+@keyframes hang {
+  50% {
+    transform: rotate(-0.2deg);
+  }
+}
+#title .sign::before,
+#title .sign::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 7px;
+  height: 70vh;
+  background: repeating-linear-gradient(160deg, #c79a5e 0 7px, #8f6632 7px 13px);
+}
+#title .sign::before {
+  left: 15%;
+}
+#title .sign::after {
+  right: 15%;
+}
+#title h1 {
+  font-size: clamp(42px, 5.6vw, 92px);
+  line-height: 0.92;
+  color: var(--cream);
+  text-shadow: 0 4px 0 #35050e;
+  letter-spacing: -0.01em;
+}
+#title h1 b {
+  font-weight: 400;
+  color: var(--gold);
+}
+#title .sub {
+  font-size: clamp(17px, 1.42vw, 22px);
+  margin-top: 18px;
+  max-width: 30em;
+  color: #ffe9c4;
+}
+#title .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+  align-items: center;
+}
+#title .row .btn:first-child {
+  font-size: 1.7rem;
+}
+#title .row:has(a:nth-child(3)) {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 10px;
+}
+#title .row:has(a:nth-child(3)) button {
+  grid-column: 1 / -1;
+}
+#title .row:has(a:nth-child(3)) a {
+  font-size: clamp(13px, 1.2vw, 18px);
+  padding-inline: clamp(10px, 1vw, 20px);
+  text-align: center;
+}
+#title .best {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: #ffe2a8;
+  text-shadow: 0 1px 6px #000;
+}
+/* signs during the show */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+#hud.on {
+  opacity: 1;
+}
+#pulse {
+  position: absolute;
+  left: 26px;
+  top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 9px 14px;
+  border-width: 4px;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 4px #3c0610,
+    0 10px 22px rgba(0, 0, 0, 0.4);
+}
+#pulse svg {
+  width: 42px;
+  height: 42px;
+}
+#pulse.counter svg,
+#pulse.counter canvas {
+  display: none !important;
+}
+#pulse.counter b {
+  min-width: 1ch;
+}
+#pulse.counter span {
+  max-width: 6ch;
+}
+#pulse .full {
+  clip-path: inset(var(--empty, 0%) 0 0 0);
+}
+#pulse b {
+  font: 700 2.5rem/1 'Instrument Sans';
+  letter-spacing: -0.02em;
+  min-width: 2.05ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#pulse span {
+  font-size: 0.88rem;
+  line-height: 1.12;
+  color: #ffdf9c;
+}
+#toms {
+  position: absolute;
+  left: 30px;
+  top: 112px;
+  display: flex;
+  gap: 9px;
+}
+#toms i {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px dashed rgba(255, 233, 190, 0.62);
+  position: relative;
+}
+#toms i.on {
+  border: 0;
+  background: radial-gradient(circle at 36% 30%, #ff8a66 0 12%, #df2c1c 40%, #a91510);
+  animation: pop 0.4s cubic-bezier(0.2, 2.2, 0.5, 1);
+}
+#toms i.on::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 18px;
+  height: 10px;
+  margin-left: -9px;
+  background: #3f7d2c;
+  clip-path: polygon(50% 100%, 0 35%, 32% 45%, 50% 0, 68% 45%, 100% 35%);
+}
+@keyframes pop {
+  from {
+    transform: scale(2.4);
+  }
+}
+#score {
+  position: absolute;
+  left: 58.5%;
+  top: 3.6vh;
+  padding: 0.34em 0.8em 0.42em;
+  background: #6d0d1c;
+  border: 4px solid var(--gold);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 4px #3c0610,
+    0 10px 24px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%) rotate(-1.5deg);
+  font:
+    700 clamp(20px, 2.1vw, 36px)/1.1 'Caprasimo Letters',
+    'Instrument Sans';
+  color: #fff5dc;
+  text-shadow:
+    0 3px 0 #4a0712,
+    0 0 26px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+  opacity: 0;
+}
+#score.on {
+  animation: rise 1.9s both;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 24px) rotate(-1.5deg) scale(0.86);
+  }
+  14%,
+  78% {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(-1.5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -14px) rotate(-1.5deg);
+  }
+}
+#caption {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  bottom: 5.4vh;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 70vw;
+  padding: 0.5em 1em 0.56em;
+  border-radius: 12px;
+  background: rgba(24, 7, 10, 0.88);
+  font-size: clamp(19px, 1.7vw, 27px);
+  text-align: center;
+}
+#caption b {
+  font:
+    400 0.9em Caprasimo,
+    serif;
+  color: var(--gold);
+  margin-right: 0.55em;
+}
+#caption .reading {
+  display: inline-block;
+  margin-left: 0.7em;
+  padding: 0.02em 0.6em 0.08em;
+  border-radius: 0.6em;
+  background: #23332e;
+  border: 2px solid #ffd98a;
+  color: #ffd98a;
+  font-weight: 700;
+  font-size: 0.86em;
+  white-space: nowrap;
+}
+/* are you keeping a straight face? */
+#face {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.3em 1em 0.36em 0.7em;
+  font:
+    700 clamp(19px, 1.9vw, 34px)/1.1 'Caprasimo Letters',
+    'Instrument Sans';
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -24px);
+  transition:
+    opacity 0.2s,
+    transform 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+#face.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+#face svg {
+  width: 1.9em;
+  height: 1.27em;
+}
+#ask {
+  position: absolute;
+  left: 50%;
+  bottom: 9vh;
+  transform: translateX(-50%);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  touch-action: manipulation;
+}
+#ask:active {
+  transform: translate(-50%, 5px);
+}
+#hint {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  padding: 0.7em 1.2em;
+  font:
+    400 clamp(24px, 2.6vw, 38px)/1.15 Caprasimo,
+    serif;
+  text-align: center;
+}
+/* in the dressing room at the top, where it covers neither the face nor the sentence */
+#ui:has(#mirror) #hint {
+  top: 6.5%;
+  z-index: 4;
+  font-size: clamp(18px, 1.8vw, 28px);
+}
+#ui:has(#mirror):has(#backstage.on) #hint {
+  left: 71.5%; /* above the mirror, not across the blackboard */
+}
+#caption.corner {
+  left: auto;
+  right: 22px;
+  bottom: 22px;
+  transform: none;
+  max-width: 22vw;
+}
+
+#menu {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  pointer-events: auto;
+  background: rgba(40, 8, 13, 0.72);
+  border: 2px solid rgba(255, 226, 168, 0.4);
+  border-radius: 11px;
+  padding: 0.34em 0.8em 0.42em;
+  font-size: 0.98rem;
+}
+/* cards in the middle: key, dressing room, pause */
+.card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, 90vw);
+  padding: 34px 40px 32px;
+}
+.card h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.card input[type='checkbox'] {
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0 0.6em 0 0;
+  vertical-align: -0.22em;
+  accent-color: var(--gold);
+}
+.card p {
+  margin: 10px 0;
+  color: #ffeccb;
+}
+.card .tip:not(:empty) {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 226, 168, 0.25);
+  font-size: 0.95em;
+}
+.card .row {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.card input[type='password'],
+.card input[type='text'] {
+  width: 100%;
+  font: 500 1.1rem 'Instrument Sans';
+  padding: 0.75em 0.9em;
+  border-radius: 11px;
+  border: 3px solid #b98330;
+  background: #fff7e4;
+  color: #2a0f0b;
+  margin-top: 12px;
+}
+.card .err {
+  color: #ffc3a8;
+  min-height: 1.4em;
+}
+.notice,
+.check {
+  width: min(720px, 90vw);
+  max-height: calc(100vh - 82px);
+  padding: clamp(18px, 3vh, 30px) clamp(24px, 3vw, 40px);
+  overflow-y: auto;
+  scrollbar-color: var(--gold) var(--ox2);
+}
+.notice {
+  line-height: 1.34;
+  font-size: clamp(15px, 2.05vh, 17px);
+}
+.notice p {
+  margin: 9px 0;
+}
+.notice .recording,
+.notice label {
+  font-weight: 700;
+}
+.notice .recording {
+  color: #ffde8f;
+}
+.notice summary {
+  color: var(--mint);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 4px 0;
+}
+.notice .row {
+  margin-top: 16px;
+  padding-bottom: 7px;
+}
+.check #wait {
+  min-height: 2.9em;
+  font-size: 1.12em;
+  text-wrap: pretty;
+}
+#light-meter {
+  padding: 12px 18px;
+  background: #360b16;
+  border-radius: 12px;
+}
+.light-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.light-row b {
+  font-variant-numeric: tabular-nums;
+  color: #ffda8c;
+  font-size: 1.15em;
+}
+.light-row b.good,
+.light-row strong {
+  color: var(--mint);
+}
+.light-row.scale {
+  font-size: 0.89em;
+}
+.light-track {
+  height: 13px;
+  margin: 11px 0;
+  position: relative;
+  background: linear-gradient(to right, #371018, #a25d4e 25%, #ffca83 80%, white);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #f1be7c88;
+}
+.light-good {
+  position: absolute;
+  left: var(--goal);
+  width: calc(var(--white) - var(--goal));
+  inset-block: 0;
+  background: #257a69;
+  border-inline: 3px solid var(--mint);
+}
+.light-pin {
+  position: absolute;
+  top: 50%;
+  left: var(--level, 0%);
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 25px;
+  background: var(--gold);
+  border: 2px solid #341217;
+  box-shadow: 0 0 0 1.5px #fff1d2;
+  border-radius: 5px;
+  transition: left 0.14s ease-out;
+}
+@media (max-height: 660px) {
+  .notice {
+    line-height: 1.26;
+  }
+  .notice h2,
+  .check h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+  }
+  .notice p {
+    margin: 6px 0;
+  }
+  .check .tip:not(:empty) {
+    margin-top: 10px;
+    padding-top: 5px;
+  }
+  .check .row {
+    margin-top: 12px;
+  }
+}
+#mirror {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#mirror .frame {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  height: 74vh;
+  width: min(74vh, 62vw);
+  border-radius: 30px;
+  border: 24px solid var(--wood);
+  box-shadow:
+    0 0 0 6px var(--wood2),
+    inset 0 0 0 5px var(--wood2),
+    inset 0 0 90px rgba(20, 4, 6, 0.6),
+    0 0 0 100vmax rgba(34, 9, 13, 0.9);
+}
+#mirror .bulb {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px;
+  border-radius: 50%;
+  background: #7a5a3a;
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.2);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+#mirror .bulb.on {
+  background: #fff3c4;
+  box-shadow:
+    0 0 26px 7px rgba(255, 214, 120, 0.85),
+    inset 0 0 0 4px #ffd877;
+}
+#dress {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2vh;
+  transform: translateX(-50%);
+  width: min(880px, 92vw);
+  text-align: center;
+  pointer-events: auto;
+}
+#dress .say {
+  display: inline-block;
+  padding: 0.5em 0.95em 0.58em;
+  border-radius: 16px;
+  font:
+    700 clamp(26px, 3.1vw, 46px)/1.12 'Caprasimo Letters',
+    'Instrument Sans';
+  background: var(--paper);
+  color: var(--ink);
+  border: 6px solid var(--wood2);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+}
+#dress .say.viv {
+  background: var(--mint);
+  border-color: #1b8a86;
+  color: #0d3532;
+}
+#dress .say .hard {
+  color: var(--red);
+  position: relative;
+}
+#dress .say .hard::before {
+  content: attr(data-t);
+  position: absolute;
+  left: -1em;
+  right: -1em;
+  top: -0.7em;
+  text-align: center;
+  font:
+    700 0.58em/1 'Instrument Sans',
+    sans-serif;
+  color: #14706c;
+}
+#dress .say.viv {
+  padding-top: 0.8em;
+  line-height: 1.42;
+}
+#dress .say em {
+  font-style: normal;
+  color: var(--red);
+}
+#dress .small {
+  margin-top: 12px;
+  font-size: 1.08rem;
+  color: #ffecc9;
+  min-height: 1.5em;
+}
+body.lamp #dress .small {
+  color: #4a2a1a;
+}
+#dress .meter {
+  height: 14px;
+  width: 320px;
+  margin: 14px auto 0;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+#dress .meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  border-radius: 9px;
+}
+#pulse {
+  transform-origin: 0 0;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1),
+    box-shadow 0.3s;
+}
+#pulse.hot {
+  transform: scale(1.22);
+  box-shadow:
+    0 0 0 4px #3c0610,
+    0 0 34px 6px rgba(255, 90, 60, 0.75);
+}
+#pulse canvas {
+  width: 104px;
+  height: 38px;
+  margin-left: 4px;
+}
+/* what the webcam measured, after each of Viv's lines */
+#strip {
+  position: absolute;
+  left: 22px;
+  bottom: 94px;
+  width: clamp(270px, 27vw, 500px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-24px) rotate(-1.2deg);
+  transition:
+    opacity 0.25s,
+    transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+#strip.on {
+  opacity: 1;
+  transform: rotate(-1.2deg);
+}
+#strip canvas {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+/* backstage: a blackboard with everything the engine sends */
+#dress .proof {
+  display: block;
+  width: min(600px, 84vw);
+  margin: 0 auto;
+  border-radius: 14px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transform: rotate(-0.8deg);
+}
+#mirror .frame,
+#dress {
+  transition: left 0.5s cubic-bezier(0.2, 1.1, 0.35, 1);
+}
+#ui:has(#backstage.on) #mirror .frame,
+#ui:has(#backstage.on) #dress {
+  left: 61%;
+}
+#ui:has(#paper) #caption {
+  z-index: 2;
+  left: auto;
+  right: 2.4vw;
+  bottom: 8vh;
+  transform: none;
+  max-width: 24vw;
+}
+#ui:has(#mirror) #caption {
+  z-index: 2;
+  width: max-content;
+  bottom: 12px;
+}
+#ui:has(#mirror):has(#backstage.on) #caption {
+  left: 61%;
+  max-width: 74vw;
+}
+/* a break comes before everything, also before the blackboard in the dressing room */
+#interval {
+  z-index: 6;
+}
+#backstage {
+  z-index: 1;
+  position: absolute;
+  left: 22px;
+  top: 158px;
+  height: calc(100vh - 246px);
+  aspect-ratio: 640 / 1120;
+  border: 9px solid #a8693a;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 3px #6f3d1b,
+    0 14px 30px rgba(0, 0, 0, 0.5);
+  transform: translateX(-130%) rotate(-4deg);
+  visibility: hidden;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 1.1, 0.35, 1),
+    visibility 0s 0.45s;
+  pointer-events: none;
+  overflow: hidden;
+  background: #23332e;
+}
+#backstage.on {
+  transform: rotate(-0.8deg);
+  visibility: visible;
+  transition: transform 0.55s cubic-bezier(0.2, 1.25, 0.35, 1);
+}
+#backstage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#ui:has(#backstage.on) #strip {
+  inset: 74px 24px auto auto;
+}
+#ui:has(#backstage.on) #privacy {
+  max-width: calc((100vh - 246px) * 0.571 + 18px);
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+/* in the dressing room it hangs next to the mirror, just as large. --k runs from 0 to 1 while it comes in */
+#backstage.wide {
+  left: 8.5vw;
+  top: 4vh;
+  width: 40vw;
+  height: 66vh;
+  aspect-ratio: auto;
+  border: 24px solid var(--wood);
+  border-radius: 30px;
+  box-shadow: 0 0 0 6px var(--wood2);
+  transform: translateX(calc((var(--k, 0) - 1) * 60vw));
+  transition: none;
+}
+#backstage.wide.on {
+  transform: translateX(calc((var(--k, 0) - 1) * 60vw));
+  transition: none;
+}
+#backstage.wide canvas {
+  object-fit: contain;
+}
+#ui.pair:has(#backstage.on) #mirror .frame {
+  transition: none;
+  left: calc(50% + 21.5% * var(--k));
+  top: calc(43% - 6% * var(--k));
+  height: calc(74vh - 8vh * var(--k));
+  width: calc(min(74vh, 62vw) * (1 - var(--k)) + 40vw * var(--k));
+}
+#ui.pair:has(#backstage.on) #dress {
+  left: 50%;
+  bottom: 1.4vh;
+}
+#ui.pair:has(#mirror):has(#backstage.on) #caption {
+  left: 50%;
+  max-width: 78vw;
+}
+/* the view through the opera glasses. Only the number of the pulse fits next to it */
+#ui:has(#lens.on) #pulse canvas {
+  display: none !important;
+}
+#lens {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.16s,
+    visibility 0s 0.2s;
+}
+/* the button is seen going down before the glasses are */
+#lens:has(#saw.down) {
+  transition:
+    opacity 0.16s 0.14s,
+    visibility 0s 0.32s;
+}
+#lens.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.22s;
+}
+#lens > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.5);
+  transform-origin: 50% 42%;
+  transition: transform 0.16s ease-in;
+}
+#lens.on > canvas {
+  transform: none;
+  transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+#lens .low {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.2vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+#lens .say {
+  padding: 0.42em 0.9em 0.5em;
+  border-radius: 14px;
+  font:
+    700 clamp(19px, 2.3vw, 34px)/1.15 'Caprasimo Letters',
+    'Instrument Sans';
+  background: var(--mint);
+  border: 5px solid #1b8a86;
+  color: #0d3532;
+}
+#lens .say .hard {
+  color: var(--red);
+}
+#saw {
+  pointer-events: auto;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  touch-action: manipulation;
+}
+kbd {
+  font:
+    600 0.5em 'Instrument Sans',
+    sans-serif;
+  border: 2px solid rgba(58, 16, 6, 0.5);
+  border-radius: 6px;
+  padding: 0.2em 0.6em;
+  margin-left: 0.9em;
+  vertical-align: 0.22em;
+}
+@media (hover: none) {
+  kbd {
+    display: none;
+  }
+}
+#lens .fog {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(45% 50% at 50% 42%, rgba(255, 250, 240, 0.9), rgba(255, 250, 240, 0.55));
+  backdrop-filter: blur(9px);
+  -webkit-mask: radial-gradient(34% 44% at 50% 42%, #000 70%, transparent);
+  mask: radial-gradient(34% 44% at 50% 42%, #000 70%, transparent);
+}
+#lens .fog.on {
+  animation: fog 1.5s ease-out;
+}
+@keyframes fog {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+a.btn {
+  text-decoration: none;
+  display: inline-block;
+}
+#ui:has(#paper) #privacy:not(.live) {
+  opacity: 0;
+}
+/* privacy strip, there whenever the camera could be on */
+#privacy {
+  z-index: 5;
+  position: absolute;
+  left: 26px;
+  bottom: 20px;
+  font-size: 0.9rem;
+  color: #ffe9c4;
+  background: rgba(28, 7, 11, 0.74);
+  border-radius: 10px;
+  padding: 0.4em 0.8em 0.46em;
+  pointer-events: auto;
+  border: 0;
+  text-align: left;
+  white-space: pre-line;
+}
+#privacy i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7a5a3a;
+  margin-right: 0.55em;
+}
+#privacy.live i {
+  background: #ff5a35;
+  box-shadow: 0 0 10px #ff5a35;
+}
+#hud.on ~ #privacy {
+  opacity: 0.9;
+  max-width: 15.6em; /* two rows, so it never reaches the cue card */
+}
+/* the morning after */
+#paper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.4vw;
+  background: rgba(20, 6, 9, 0.62);
+}
+#paper canvas {
+  height: 94vh;
+  width: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  transform: rotate(-1.1deg);
+  animation: spin 0.75s cubic-bezier(0.2, 0.8, 0.3, 1.05);
+  border-radius: 3px;
+}
+#paper .sheet {
+  transform-origin: 100% 0;
+  animation: read 4.6s both;
+  z-index: 0;
+}
+#paper .side {
+  z-index: 1;
+}
+@keyframes read {
+  0%,
+  14% {
+    transform: none;
+  }
+  24%,
+  58% {
+    transform: scale(1.36);
+  }
+  82%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes spin {
+  from {
+    transform: rotate(-740deg) scale(0.05);
+  }
+}
+#paper .side {
+  width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+#paper .side .btn {
+  text-align: center;
+}
+#paper .side p {
+  font-size: 0.98rem;
+  color: #ffe9c4;
+}
+@media (prefers-reduced-motion: reduce) {
+  #title .sign,
+  #paper canvas,
+  #paper .sheet,
+  #score.on {
+    animation: none;
+  }
+  #score.on {
+    opacity: 1;
+  }
+}
+/* the first seconds, before the stage is built */
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: repeating-linear-gradient(90deg, #5e0b19 0, #8a1226 2.6vw, #6d0d1c 4.1vw, #3f0610 6.4vw, #5e0b19 7vw);
+  transition: opacity 0.7s;
+}
+#loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 70% at 50% 46%, transparent, rgba(18, 3, 6, 0.82));
+}
+#loading div {
+  position: relative;
+  z-index: 1;
+}
+#loading h1 {
+  font-size: clamp(30px, 4vw, 60px);
+  color: var(--cream);
+  text-shadow: 0 3px 0 #35050e;
+}
+#loading p {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  color: #ffe0b0;
+}
+#loading span {
+  display: inline-flex;
+  gap: 16px;
+  margin-top: 28px;
+}
+#loading i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #7a5a3a;
+  animation: chase 1.4s infinite;
+}
+#loading i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+#loading i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+#loading i:nth-child(4) {
+  animation-delay: 0.6s;
+}
+#loading i:nth-child(5) {
+  animation-delay: 0.8s;
+}
+#loading i:nth-child(6) {
+  animation-delay: 1s;
+}
+#loading i:nth-child(7) {
+  animation-delay: 1.2s;
+}
+@keyframes chase {
+  0%,
+  40% {
+    background: #fff3c4;
+    box-shadow: 0 0 22px 5px rgba(255, 214, 120, 0.8);
+  }
+  60%,
+  100% {
+    background: #7a5a3a;
+    box-shadow: none;
+  }
+}
+#loading.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+#turn,
+#house-error {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  place-items: center;
+  text-align: center;
+  padding: 6vw;
+  overflow-y: auto;
+  background: radial-gradient(ellipse at top, #741128, #300910 62%, #160509);
+}
+#turn,
+#house-error[hidden],
+:is(#turn, #house-error) a[href=''] {
+  display: none;
+}
+:is(#turn, #house-error) div {
+  max-width: 470px;
+}
+#turn img {
+  width: 100%;
+  height: auto;
+  border: 2px solid #fad188;
+  box-shadow: 0 15px 36px #15040896;
+  border-radius: 12px;
+  margin-bottom: clamp(24px, 5vh, 48px);
+}
+:is(#turn, #house-error) h1 {
+  font-size: clamp(27px, 7.4vw, 44px);
+  text-wrap: balance;
+}
+:is(#turn, #house-error) p {
+  max-width: 34ch;
+  font-size: clamp(16px, 4.5vw, 20px);
+  margin: 1em auto 1.7em;
+  color: #ffdeae;
+}
+:is(#turn, #house-error) .btn {
+  display: inline-block;
+  text-decoration: none;
+}
+:is(#turn, #house-error) .more {
+  color: var(--cream);
+  display: block;
+  margin: 22px auto 0;
+  padding: 6px;
+  font-size: 16px;
+  text-underline-offset: 3px;
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  #turn {
+    display: grid;
+  }
+}
+@media (max-height: 480px) {
+  #title {
+    width: 44vw;
+  }
+  #title .sign {
+    padding: 18px 22px 16px;
+  }
+  #title h1 {
+    font-size: 34px;
+  }
+  #title .sub {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  #title .row {
+    margin-top: 16px;
+    gap: 10px;
+  }
+  #title .row .btn:first-child {
+    font-size: 1.2rem;
+  }
+  #title > p,
+  #title .best {
+    display: none;
+  }
+  #toms {
+    top: 78px;
+  }
+  #pulse {
+    transform: scale(0.72);
+    transform-origin: 0 0;
+    top: 12px;
+    left: 14px;
+  }
+  #privacy {
+    font-size: 0.72rem;
+    left: 14px;
+    bottom: 8px;
+  }
+  .card {
+    padding: 18px 24px;
+  }
+  .card p {
+    margin: 6px 0;
+    font-size: 15px;
+  }
+  .card .row {
+    margin-top: 12px;
+  }
+  #lens .low {
+    gap: 8px;
+  }
+}
