@@ -1,6 +1,6 @@
 # Cast, tools and licences
 
-Don't Read My Lips was made for the [Presage SmartSpectra SDK Challenge, Round Two](https://dev.to/challenges/presage-2026-12-09). The theatre, characters, performance rules, dialogue, sound effects and score were built for this project. AI assistance was used for game development, testing and writing. The live performance was human. The announcer, Mrs Pike and the test voices are synthetic.
+Don't Read My Lips was made for the [Presage SmartSpectra SDK Challenge, Round Two](https://dev.to/challenges/presage-2026-12-09). The theatre, characters, performance rules, dialogue, sound effects and score were built for this project. The live performance was human. The announcer, Mrs Pike and the test voices are synthetic.
 
 The [MIT licence](LICENSE) covers original game code. It does not relicense Presage software, third-party material, a voice or a person's data.
 
